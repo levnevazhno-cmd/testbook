@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Базовый курс владения Microsoft Word</title>
+    <style>
+        /* Простой студенческий стиль */
+        body {
+            background-color: #e0e0e0;
+            font-family: 'Times New Roman', Times, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Корпус "книги" — сделал крупнее */
+        .book {
+            background-color: #fffdf7;
+            width: 1000px;          /* было 800px */
+            max-width: 100%;
+            height: 92vh;           /* было 85vh */
+            border: 2px solid #333;
+            border-left: 18px solid #5a4a3a; /* корешок чуть толще */
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Заголовок книги (не скроллится) */
+        .book-header {
+            background-color: #5a4a3a;
+            color: white;
+            padding: 14px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Область с текстом, которая скроллится */
+        .book-content {
+            padding: 35px 45px;     /* чуть больше воздуха */
+            overflow-y: scroll;
+            flex: 1;
+            line-height: 1.65;
+            font-size: 1.05em;      /* текст чуть крупнее */
+        }
+
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #5a4a3a;
+            padding-bottom: 5px;
+            margin-top: 35px;
+            font-size: 1.35em;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #444;
+            margin-top: 22px;
+            font-size: 1.1em;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin: 10px 0 15px 25px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* Картинки */
+        .lesson-img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            display: block;
+            margin: 18px auto;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+
+        /* Простые "скриншоты" (заглушки) */
+        .fake-screenshot {
+            background-color: #f0f0f0;
+            border: 1px dashed #999;
+            padding: 20px;
+            text-align: center;
+            color: #555;
+            margin: 12px 0;
+            font-family: sans-serif;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        code {
+            background-color: #eee;
+            padding: 2px 5px;
+            font-family: monospace;
+            font-size: 0.95em;
+        }
+
+        /* Блок с подсказкой/советом */
+        .tip {
+            background-color: #fff8e1;
+            border-left: 4px solid #e0b040;
+            padding: 10px 15px;
+            margin: 15px 0;
+            font-size: 0.97em;
+        }
+
+        /* Кнопки внизу */
+        .nav {
+            padding: 10px;
+            text-align: center;
+            border-top: 1px solid #ccc;
+            background-color: #f4f4f4;
+        }
+
+        button {
+            padding: 6px 18px;
+            margin: 0 6px;
+            cursor: pointer;
+            font-family: inherit;
+            background: white;
+            border: 1px solid #333;
+            font-size: 0.95em;
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+
+        @media (max-width: 700px) {
+            .book-content { padding: 20px; }
+            .book { height: 95vh; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="book">
+    <div class="book-header">
+        Базовый курс владения Microsoft Word
+    </div>
+
+    <div class="book-content" id="scrollArea">
+
+        <!-- ВВЕДЕНИЕ -->
+        <h2>Введение</h2>
+        <p>Microsoft Word — это текстовый редактор, который используется для создания, редактирования и оформления документов: рефератов, курсовых, отчётов, писем и многого другого. Несмотря на то что программа кажется сложной, большинство задач решается с помощью небольшого набора базовых функций. Этот курс знакомит с основными инструментами Word, которые понадобятся при работе с любым документом.</p>
+        <p>Материал рассчитан на начинающих: предполагается, что читатель впервые открывает Word или знаком с ним поверхностно. Все действия описываются пошагово и с указанием, где находится нужная кнопка.</p>
+
+        <img class="lesson-img" src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&auto=format" alt="Работа с документом">
+
+        <!-- РАЗДЕЛ 1 -->
+        <h2>1. Интерфейс программы</h2>
+        <p>После запуска Word открывается окно, состоящее из нескольких основных элементов:</p>
+        <ul>
+            <li><strong>Лента (Ribbon)</strong> — верхняя панель с вкладками («Файл», «Главная», «Вставка», «Макет» и др.). На каждой вкладке собраны кнопки определённой группы.</li>
+            <li><strong>Рабочая область</strong> — белый лист, на котором набирается текст. Именно он имитирует страницу документа.</li>
+            <li><strong>Линейка</strong> — полоса под лентой, показывающая границы полей и отступы.</li>
+            <li><strong>Строка состояния</strong> — нижняя полоса, где отображаются номер страницы, количество слов и язык.</li>
+        </ul>
+        <p>Большая часть работы выполняется на вкладке <strong>«Главная»</strong> — там находятся инструменты форматирования текста. Вкладка <strong>«Вставка»</strong> отвечает за добавление картинок, таблиц и ссылок, а <strong>«Макет»</strong> — за параметры страницы.</p>
+
+        <div class="fake-screenshot">
+            [Схема окна Word: сверху лента с вкладками,<br>по центру белый лист, снизу строка состояния]
+        </div>
+
+        <!-- РАЗДЕЛ 2 -->
+        <h2>2. Набор и редактирование текста</h2>
+        <p>Текст набирается с клавиатуры, курсор показывает место ввода. Основные приёмы редактирования:</p>
+        <ul>
+            <li><strong>Выделение</strong> — зажать левую кнопку мыши и провести по тексту; двойной клик выделяет слово, тройной — абзац.</li>
+            <li><strong>Копирование</strong> — <code>Ctrl+C</code>, <strong>вырезание</strong> — <code>Ctrl+X</code>, <strong>вставка</strong> — <code>Ctrl+V</code>.</li>
+            <li><strong>Отмена действия</strong> — <code>Ctrl+Z</code> (полезно, если что-то случайно удалили).</li>
+            <li><strong>Удаление</strong> — клавиши <code>Backspace</code> (удаляет слева от курсора) и <code>Delete</code> (справа).</li>
+        </ul>
+        <p>Word автоматически переносит слова на новую строку, поэтому нажимать <code>Enter</code> в конце каждой строки не нужно — только в конце абзаца.</p>
+
+        <div class="tip">
+            <strong>Совет:</strong> если текст «съехал» или пропал, первым делом попробуйте <code>Ctrl+Z</code> — это отменяет последнее действие.
+        </div>
+
+        <!-- РАЗДЕЛ 3 -->
+        <h2>3. Форматирование текста</h2>
+        <p>Форматирование — это изменение внешнего вида текста: шрифта, размера, цвета, начертания. Все основные кнопки находятся на вкладке <strong>«Главная»</strong> в группе «Шрифт».</p>
+
+        <img class="lesson-img" src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=800&auto=format" alt="Клавиатура и текст">
+
+        <h3>Основные параметры шрифта</h3>
+        <ul>
+            <li><strong>Шрифт</strong> — гарнитура (Times New Roman, Arial, Calibri). Для учебных документов обычно требуется Times New Roman.</li>
+            <li><strong>Размер (кегль)</strong> — высота букв. Стандарт для рефератов — 14 пт, для основного текста часто 12 пт.</li>
+            <li><strong>Начертание</strong>: <strong>жирный</strong> (<code>Ctrl+B</code>), <em>курсив</em> (<code>Ctrl+I</code>), <u>подчёркнутый</u> (<code>Ctrl+U</code>).</li>
+            <li><strong>Цвет текста</strong> — кнопка с буквой «А» и цветной полоской под ней.</li>
+        </ul>
+
+        <h3>Выравнивание и интервалы</h3>
+        <p>В группе «Абзац» есть четыре кнопки выравнивания: по левому краю, по центру, по правому краю и по ширине. Для основного текста документов чаще всего используют <strong>выравнивание по ширине</strong> — тогда края текста ровные с обеих сторон.</p>
+        <p>Там же настраиваются <strong>межстрочный интервал</strong> (например, полуторный — стандарт для курсовых) и <strong>отступ первой строки</strong> (красная строка).</p>
+
+        <div class="fake-screenshot">
+            [Панель «Главная»: B I U | Шрифт: Times New Roman | Размер: 14 |<br>Выравнивание: по левому / по центру / по правому / по ширине]
+        </div>
+
+        <!-- РАЗДЕЛ 4 -->
+        <h2>4. Поля страницы: как растянуть текст на весь лист</h2>
+        <p>Частая проблема начинающих: текст печатается только в узкой центральной области, а по краям остаются большие пустые поля. Это не ошибка — так задано по умолчанию. <strong>Поля</strong> — это отступы от края листа до текста, и их можно изменить.</p>
+
+        <h3>Как изменить поля</h3>
+        <ol>
+            <li>Откройте вкладку <strong>«Макет»</strong> (Layout) в верхней ленте.</li>
+            <li>Нажмите кнопку <strong>«Поля»</strong> (Margins).</li>
+            <li>Выберите готовый вариант:
+                <ul>
+                    <li><strong>«Обычные»</strong> — поля по 2 см (стандарт);</li>
+                    <li><strong>«Узкие»</strong> — поля по 1,27 см, текст занимает почти весь лист;</li>
+                    <li><strong>«Широкие»</strong> — большие поля, текст в узкой колонке.</li>
+                </ul>
+            </li>
+            <li>Для точной настройки выберите <strong>«Настраиваемые поля»</strong> и введите нужные значения вручную.</li>
+        </ol>
+
+        <img class="lesson-img" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&auto=format" alt="Печать и документы">
+
+        <div class="tip">
+            <strong>Важно:</strong> не ставьте поля равными нулю — при печати текст по краям может обрезаться принтером. Безопасный минимум — около 1 см.
+        </div>
+
+        <!-- РАЗДЕЛ 5 -->
+        <h2>5. Вставка изображений</h2>
+        <p>Картинки, схемы и фотографии добавляются через вкладку <strong>«Вставка»</strong> (Insert).</p>
+        <ol>
+            <li>Поставьте курсор в место, где должна быть картинка.</li>
+            <li>На вкладке «Вставка» нажмите <strong>«Рисунки»</strong> (Pictures) → «Это устройство».</li>
+            <li>Выберите файл на компьютере и нажмите «Вставить».</li>
+        </ol>
+        <p>После вставки картинку можно перетаскивать мышью и менять её размер, потянув за угловые маркеры. Чтобы текст красиво обтекал изображение, выделите его и выберите вариант <strong>«Обтекание текстом»</strong> (например, «Вокруг рамки» или «По контуру»).</p>
+
+        <!-- РАЗДЕЛ 6 -->
+        <h2>6. Сохранение и экспорт документа</h2>
+        <p>Готовый документ сохраняется через меню <strong>«Файл» → «Сохранить как»</strong>. По умолчанию Word предлагает формат <code>.docx</code>. Если документ нужно отправить так, чтобы он одинаково открывался на любом устройстве, его экспортируют в <strong>PDF</strong>: «Файл» → «Экспорт» → «Создать PDF/XPS».</p>
+        <p>Рекомендуется сохранять работу периодически во время набора — сочетанием <code>Ctrl+S</code>, чтобы не потерять данные при сбое программы.</p>
+
+        <!-- ЗАКЛЮЧЕНИЕ -->
+        <h2>Заключение</h2>
+        <p>Освоив перечисленные функции — набор и редактирование текста, форматирование шрифта и абзаца, настройку полей, вставку изображений и сохранение документа, — можно уверенно оформлять рефераты, отчёты и другие учебные работы. Остальные возможности Word изучаются по мере необходимости и осваиваются гораздо быстрее, когда база уже есть.</p>
+
+        <p style="margin-top: 35px; font-style: italic; color: #666; text-align: center;">
+            Конец курса
+        </p>
+
+    </div>
+
+    <div class="nav">
+        <button onclick="document.getElementById('scrollArea').scrollTo({top: 0, behavior: 'smooth'})">▲ В начало</button>
+        <button onclick="document.getElementById('scrollArea').scrollTo({top: document.getElementById('scrollArea').scrollHeight, behavior: 'smooth'})">▼ В конец</button>
+    </div>
+</div>
+
+</body>
+</html>
